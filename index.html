@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ant works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --ink: #2d2a26;
+      --muted: #6b6257;
+      --accent: #c65f34;
+      --card: #fff8ee;
+      --card-border: #e6d9c6;
+      --shadow: 0 18px 40px rgba(35, 28, 20, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Kalam", "Patrick Hand", "Comic Sans MS", cursive;
+      background: radial-gradient(circle at top, #fff8f0 0%, var(--bg) 48%, #f1eadf 100%);
+      color: var(--ink);
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero {
+      padding: 64px 24px 24px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      font-family: "Patrick Hand", "Kalam", cursive;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      display: inline-block;
+    }
+
+    .logo .ant-mark {
+      width: clamp(78px, 9vw, 130px);
+      height: auto;
+      transform: translateY(6px);
+      filter: drop-shadow(0 6px 10px rgba(70, 45, 30, 0.25));
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      font-size: clamp(1.2rem, 2.6vw, 2rem);
+      color: var(--muted);
+    }
+
+    .divider {
+      width: min(880px, 86vw);
+      height: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0 12px,
+        rgba(45, 42, 38, 0.25) 12px 26px
+      );
+      margin: 30px auto 10px;
+    }
+
+    .gallery {
+      width: min(980px, 92vw);
+      margin: 0 auto;
+      padding: 24px 0 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px dashed var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+      min-height: 160px;
+      box-shadow: var(--shadow);
+      display: grid;
+      align-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) rotate(-0.5deg);
+      box-shadow: 0 22px 45px rgba(35, 28, 20, 0.18);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: var(--ink);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .footer {
+      margin-top: auto;
+      padding: 24px 18px 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 2px dashed rgba(198, 95, 52, 0.5);
+    }
+
+    .footer a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .contact {
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: 48px;
+      }
+
+      .logo {
+        gap: 10px;
+      }
+
+      .logo .ant-mark {
+        width: 74px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="logo" aria-label="Ant works logo">
+        <span>Ant</span>
+        <svg class="ant-mark" viewBox="0 0 800 800" role="img" aria-label="Cute ant">
+          <defs>
+            <radialGradient id="headGlow" cx="60%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#e67a44" />
+              <stop offset="65%" stop-color="#b84b2a" />
+              <stop offset="100%" stop-color="#8f341f" />
+            </radialGradient>
+            <radialGradient id="bodyGlow" cx="40%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#e67a44" />
+              <stop offset="60%" stop-color="#b84b2a" />
+              <stop offset="100%" stop-color="#8f341f" />
+            </radialGradient>
+            <linearGradient id="leafGlow" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#9fc55b" />
+              <stop offset="100%" stop-color="#5c7d34" />
+            </linearGradient>
+
+            <clipPath id="clip-eye-left">
+              <circle cx="465" cy="300" r="54" />
+            </clipPath>
+            <clipPath id="clip-eye-right">
+              <circle cx="575" cy="305" r="50" />
+            </clipPath>
+          </defs>
+
+          <g id="hat">
+            <ellipse cx="470" cy="200" rx="165" ry="70" fill="url(#leafGlow)" />
+            <path d="M 320 205 Q 460 120 635 180 Q 660 220 565 235 Q 430 255 320 205 Z" fill="#7fa24a" />
+            <path d="M 345 205 Q 470 155 610 200" fill="none" stroke="#5c7d34" stroke-width="6" stroke-linecap="round" />
+            <path d="M 430 205 Q 470 160 515 210" fill="none" stroke="#5c7d34" stroke-width="4" stroke-linecap="round" />
+          </g>
+
+          <g id="antennae" stroke="#8f341f" stroke-width="10" stroke-linecap="round" fill="none">
+            <path d="M 430 195 Q 400 120 360 90" />
+            <path d="M 520 195 Q 590 110 670 90" />
+            <path d="M 352 92 C 332 70 370 48 392 72 C 405 88 385 105 366 96" />
+            <path d="M 668 92 C 690 70 650 48 630 72 C 616 88 636 105 654 96" />
+          </g>
+
+          <g id="head">
+            <circle cx="500" cy="330" r="125" fill="url(#headGlow)" />
+            <path d="M 410 370 Q 470 430 560 400" fill="none" stroke="#8f341f" stroke-width="8" stroke-linecap="round" />
+
+            <g id="eye-left">
+              <circle cx="465" cy="300" r="58" fill="#3d1f14" />
+              <circle cx="465" cy="300" r="54" fill="#f7f2e6" />
+              <g clip-path="url(#clip-eye-left)">
+                <circle class="pupil" data-eye="left" cx="475" cy="310" r="20" fill="#1a0f0b" />
+                <circle cx="485" cy="300" r="7" fill="#fff" opacity="0.85" />
+              </g>
+            </g>
+
+            <g id="eye-right">
+              <circle cx="575" cy="305" r="54" fill="#3d1f14" />
+              <circle cx="575" cy="305" r="50" fill="#f7f2e6" />
+              <g clip-path="url(#clip-eye-right)">
+                <circle class="pupil" data-eye="right" cx="585" cy="312" r="18" fill="#1a0f0b" />
+                <circle cx="592" cy="302" r="6" fill="#fff" opacity="0.85" />
+              </g>
+            </g>
+
+            <path d="M 520 355 Q 560 365 575 350" fill="none" stroke="#5d2d1c" stroke-width="6" stroke-linecap="round" />
+            <ellipse cx="560" cy="348" rx="10" ry="6" fill="#7a3a24" opacity="0.7" />
+          </g>
+
+          <g id="body">
+            <ellipse cx="420" cy="455" rx="110" ry="80" fill="url(#bodyGlow)" />
+            <ellipse cx="290" cy="525" rx="150" ry="115" fill="url(#bodyGlow)" />
+
+            <path d="M 335 470 Q 320 530 335 590" fill="none" stroke="#8f341f" stroke-width="8" stroke-linecap="round" />
+            <path d="M 260 455 Q 235 520 245 585" fill="none" stroke="#8f341f" stroke-width="8" stroke-linecap="round" />
+          </g>
+
+          <g id="legs" stroke="#8f341f" stroke-width="14" stroke-linecap="round" fill="none">
+            <path d="M 370 470 Q 330 520 320 580" />
+            <path d="M 420 490 Q 390 560 400 630" />
+            <path d="M 460 500 Q 500 560 520 620" />
+            <path d="M 280 520 Q 230 560 210 610" />
+            <path d="M 320 560 Q 300 620 310 680" />
+          </g>
+          <g id="feet" fill="#8f341f">
+            <ellipse cx="318" cy="585" rx="22" ry="10" />
+            <ellipse cx="400" cy="640" rx="20" ry="10" />
+            <ellipse cx="520" cy="625" rx="22" ry="10" />
+            <ellipse cx="205" cy="618" rx="22" ry="10" />
+            <ellipse cx="310" cy="685" rx="20" ry="10" />
+          </g>
+
+          <ellipse cx="455" cy="440" rx="45" ry="30" fill="#c65f34" opacity="0.35" />
+        </svg>
+        <span>works</span>
+      </div>
+      <p class="subtitle">interactive stuff by Ant</p>
+    </header>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <main class="gallery" aria-label="Game gallery">
+      <div class="card">
+        <h3>Coming soon</h3>
+        <p>Drop your first playful experiment here.</p>
+      </div>
+      <div class="card">
+        <h3>Coming soon</h3>
+        <p>More quirky ideas will land soon.</p>
+      </div>
+      <div class="card">
+        <h3>Coming soon</h3>
+        <p>Ant-sized surprises are on the way.</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div>I’m Ant, and these are some of my quirky, unusual creative works.</div>
+      <div class="contact">Contact- ca952269002@outlook.com</div>
+      <div class="contact"><a href="/privacy-policy.html">Privacy policy</a></div>
+    </footer>
+  </div>
+  <script>
+    const svg = document.querySelector('.ant-mark');
+    const pupils = Array.from(svg.querySelectorAll('.pupil'));
+
+    const eyeData = {
+      left: { cx: 465, cy: 300, r: 54, pupilR: 20 },
+      right: { cx: 575, cy: 305, r: 50, pupilR: 18 }
+    };
+
+    const getSVGPoint = (evt) => {
+      const pt = svg.createSVGPoint();
+      pt.x = evt.clientX;
+      pt.y = evt.clientY;
+      return pt.matrixTransform(svg.getScreenCTM().inverse());
+    };
+
+    const movePupil = (pupil, target) => {
+      const eyeKey = pupil.dataset.eye;
+      const { cx, cy, r, pupilR } = eyeData[eyeKey];
+      const dx = target.x - cx;
+      const dy = target.y - cy;
+      const dist = Math.hypot(dx, dy) || 1;
+      const max = r - pupilR - 4;
+      const clamp = Math.min(dist, max);
+      const nx = cx + (dx / dist) * clamp;
+      const ny = cy + (dy / dist) * clamp;
+      pupil.setAttribute('cx', nx.toFixed(2));
+      pupil.setAttribute('cy', ny.toFixed(2));
+    };
+
+    const onMove = (evt) => {
+      const point = getSVGPoint(evt);
+      pupils.forEach((p) => movePupil(p, point));
+    };
+
+    svg.addEventListener('pointermove', onMove);
+    svg.addEventListener('pointerleave', () => {
+      pupils.forEach((p) => {
+        const { cx, cy } = eyeData[p.dataset.eye];
+        p.setAttribute('cx', cx);
+        p.setAttribute('cy', cy);
+      });
+    });
+  </script>
+</body>
+</html>
